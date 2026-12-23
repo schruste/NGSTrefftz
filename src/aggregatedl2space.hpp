@@ -39,7 +39,7 @@ namespace ngcomp
 
 #ifdef NGS_PYTHON
 #include <python_ngstd.hpp>
-void ExportAggregatedL2Space (py::module m);
+void ExportAggregatedL2Space (py::module_ m);
 #endif
 
 #endif

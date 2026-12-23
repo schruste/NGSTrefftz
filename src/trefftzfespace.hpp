@@ -391,7 +391,7 @@ namespace ngcomp
 
 #ifdef NGS_PYTHON
 #include <python_ngstd.hpp>
-void ExportTrefftzFESpace (py::module m);
+void ExportTrefftzFESpace (py::module_ m);
 #endif // NGS_PYTHON
 
 #endif

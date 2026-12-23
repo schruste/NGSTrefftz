@@ -219,7 +219,7 @@ namespace ngcomp
 
 #ifdef NGS_PYTHON
 #include <python_ngstd.hpp>
-void ExportEmbTrefftz (py::module m);
+void ExportEmbTrefftz (py::module_ m);
 #endif // NGS_PYTHON
 
 #endif

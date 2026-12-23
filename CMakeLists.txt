@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.18)
+cmake_minimum_required(VERSION 3.26)
 ########################################################
 project(ngstrefftz)
 ########################################################
@@ -10,33 +10,11 @@ if(NOT WIN32)
   set(BoldWhite   "${Esc}[1;37m")
 endif()
 
-function(download_if_possible url file)
-  get_filename_component(dir "${file}" DIRECTORY)
-  file(MAKE_DIRECTORY "${dir}")
-  file(DOWNLOAD "${url}" "${file}.tmp" STATUS status SHOW_PROGRESS TIMEOUT 10)
-  list(GET status 0 code)
-  if(NOT code EQUAL 0)
-    if(EXISTS "${file}")
-      message(WARNING "offline: using existing ${file}")
-    else()
-      message(FATAL_ERROR "failed to download ${file}")
-    endif()
-  else()
-    file(RENAME "${file}.tmp" "${file}")
-  endif()
-endfunction()
-
-set(ngsolve_addon_commit_hash refs/heads/main)
-download_if_possible (
-    "https://raw.githubusercontent.com/NGSolve/ngsolve-addon-template/${ngsolve_addon_commit_hash}/ngsolve_addon.cmake"
-    "${CMAKE_BINARY_DIR}/cmake_modules/ngsolve_addon.cmake")
-set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${CMAKE_BINARY_DIR}/cmake_modules)
-
 ### ngstrefftz
 
 set(addon_name ngstrefftz)
 project(ngstrefftz)
-include(${CMAKE_BINARY_DIR}/cmake_modules/ngsolve_addon.cmake)
+include(ngsolve_addon.cmake)
 set(NGSTREFFTZ_USE_XFEM AUTO CACHE STRING "Build with xfem support")
 set_property(CACHE NGSTREFFTZ_USE_XFEM PROPERTY STRINGS AUTO ON OFF)
 if(NOT NGSTREFFTZ_USE_XFEM STREQUAL "OFF")
@@ -216,6 +194,11 @@ if(NGSTREFFTZ_USE_GTEST)
         ngsolve
         ngstrefftz
     )
+    if(UNIX AND NOT APPLE)
+        # nanobind needs the symbols of Python at startup: keep the library,
+        # although the executable itself does not use it
+        target_link_options(trefftz_gtest PRIVATE "LINKER:--no-as-needed")
+    endif()
     set_target_properties(trefftz_gtest PROPERTIES
         PREFIX ""
         CXX_STANDARD 20

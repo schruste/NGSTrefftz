@@ -161,7 +161,7 @@ namespace ngcomp
 }
 
 #ifdef NGS_PYTHON
-void ExportMonomialFESpace (py::module m)
+void ExportMonomialFESpace (py::module_ m)
 {
   using namespace ngcomp;
 

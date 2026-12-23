@@ -1168,12 +1168,11 @@ namespace ngcomp
 #include <python_ngstd.hpp>
 
 template <class T, int D>
-void DeclareETClass (py::module &m, std::string typestr)
+void DeclareETClass (py::module_ &m, std::string typestr)
 {
   using PyETclass = T;
   std::string pyclass_name = typestr;
-  py::class_<PyETclass, shared_ptr<PyETclass>, TrefftzTents> (
-      m, pyclass_name.c_str ())
+  py::class_<PyETclass, TrefftzTents> (m, pyclass_name.c_str ())
       //.def(py::init<>())
       .def ("MakeWavefront", &PyETclass::MakeWavefront)
       .def ("GetWavefront", &PyETclass::GetWavefront)
@@ -1187,9 +1186,9 @@ void DeclareETClass (py::module &m, std::string typestr)
       .def ("GetInitmesh", &PyETclass::GetInitmesh);
 }
 
-void ExportTWaveTents (py::module m)
+void ExportTWaveTents (py::module_ m)
 {
-  py::class_<TrefftzTents, shared_ptr<TrefftzTents>> (m, "TrefftzTents")
+  py::class_<TrefftzTents> (m, "TrefftzTents")
       .def ("Propagate", &TrefftzTents::Propagate, "Solve tent slab")
       .def ("SetInitial", &TrefftzTents::SetInitial, "Set initial condition")
       .def ("SetBoundaryCF", &TrefftzTents::SetBoundaryCF,

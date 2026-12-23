@@ -208,5 +208,5 @@ public:
 #include <python_comp.hpp>
 
 #ifdef NGS_PYTHON
-void ExportBoxIntegral (py::module m);
+void ExportBoxIntegral (py::module_ m);
 #endif

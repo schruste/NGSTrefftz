@@ -114,7 +114,7 @@ namespace ngcomp
 
 #ifdef NGS_PYTHON
 #include <python_ngstd.hpp>
-void ExportTP0FESpace (py::module m);
+void ExportTP0FESpace (py::module_ m);
 #endif // NGS_PYTHON
 
 #endif

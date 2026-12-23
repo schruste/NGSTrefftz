@@ -3,7 +3,7 @@
 
 #ifdef NGS_PYTHON
 #include <python_ngstd.hpp>
-void ExportMesh1dTents (py::module m);
+void ExportMesh1dTents (py::module_ m);
 #endif // NGS_PYTHON
 
 #endif

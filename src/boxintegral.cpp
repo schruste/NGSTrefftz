@@ -1185,7 +1185,7 @@ void BoxBilinearFormIntegrator ::CalcLinearizedElementMatrix (
 
 #ifdef NGS_PYTHON
 
-void ExportBoxIntegral (py::module m)
+void ExportBoxIntegral (py::module_ m)
 {
 
   py::enum_<BOXTYPE> (m, "BOXTYPE", docu_string (R"raw_string(
@@ -1197,9 +1197,8 @@ void ExportBoxIntegral (py::module m)
       .value ("BOX", BOX)
       .value ("BALL", BALL);
 
-  const auto py_boxint
-      = py::class_<BoxIntegral, shared_ptr<BoxIntegral>, Integral> (
-          m, "BoxIntegral", docu_string (R"raw_string(
+  const auto py_boxint = py::class_<BoxIntegral, Integral> (
+      m, "BoxIntegral", docu_string (R"raw_string(
         BoxIntegral allows to formulate linear, bilinear forms and integrals on
         box parts of the mesh")raw_string"));
 
@@ -1279,7 +1278,7 @@ scale_with_elsize (bool) : if true, the box length is scaled with the size of th
   element (default: false)
 boxtype (BOXTYPE) : shape of the box (default: BOX)
 )raw_string"))
-      .def_property (
+      .def_prop_rw (
           "element_vb",
           [] (BoxDifferentialSymbol &self) { return self.element_vb; },
           [] (BoxDifferentialSymbol &self, VorB element_vb) {

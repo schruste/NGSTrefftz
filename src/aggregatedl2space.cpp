@@ -139,12 +139,11 @@ namespace ngcomp
 }
 
 #ifdef NGS_PYTHON
-void ExportAggregatedL2Space (py::module m)
+void ExportAggregatedL2Space (py::module_ m)
 {
   using namespace ngcomp;
-  py::class_<AggregatedL2Space, shared_ptr<AggregatedL2Space>, FESpace> (
-      m, "AggregatedL2Space")
-      .def (py::init ([] (shared_ptr<MeshAccess> ma,
+  py::class_<AggregatedL2Space, FESpace> (m, "AggregatedL2Space")
+      .def (py::new_ ([] (shared_ptr<MeshAccess> ma,
                           shared_ptr<ElementAggregation> aggregation,
                           py::kwargs kwargs) {
               Flags flags = ngcore::CreateFlagsFromKwArgs (kwargs);
@@ -155,6 +154,6 @@ void ExportAggregatedL2Space (py::module m)
               fes->ConnectAutoUpdate ();
               return fes;
             }),
-            py::arg ("mesh"), py::arg ("aggregation"));
+            py::arg ("mesh"), py::arg ("aggregation"), py::arg ("kwargs"));
 }
 #endif

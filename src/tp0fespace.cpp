@@ -302,7 +302,7 @@ namespace ngcomp
 }
 
 #ifdef NGS_PYTHON
-void ExportTP0FESpace (py::module m)
+void ExportTP0FESpace (py::module_ m)
 {
   using namespace ngcomp;
 

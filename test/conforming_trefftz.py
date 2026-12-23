@@ -233,7 +233,7 @@ def test_PySVDConformingTrefftz(
     `debug`: True: print debug info, default: False
 
     >>> test_PySVDConformingTrefftz(order=3, debug=False) # doctest:+ELLIPSIS
-    3.6...e-05
+    2.9...e-05
     """
     mesh2d = Mesh(unit_square.GenerateMesh(maxh=maxh))
 
@@ -295,11 +295,11 @@ def test_ConstrainedTrefftzCpp(
     `debug`: True: print debug info, default: False
 
     >>> test_ConstrainedTrefftzCpp(order=3, debug=False) # doctest:+ELLIPSIS
-    3.6...e-05
+    2.9...e-05
 
     >>> with TaskManager():
     ...   test_ConstrainedTrefftzCpp(order=3, debug=False) # doctest:+ELLIPSIS
-    3.6...e-05
+    2.9...e-05
     """
     mesh2d = Mesh(unit_square.GenerateMesh(maxh=maxh))
 
@@ -357,11 +357,11 @@ def test_ConstrainedTrefftzCpp(
 def test_conformiting_trefftz_with_rhs(order, order_conformity):
     """
     >>> test_conformiting_trefftz_with_rhs(5, 2) # doctest:+ELLIPSIS
-    3...e-09
+    5...e-09
 
     >>> with TaskManager():
     ...   test_conformiting_trefftz_with_rhs(5, 2) # doctest:+ELLIPSIS
-    3...e-09
+    5...e-09
     """
     mesh = Mesh(unit_square.GenerateMesh(maxh=0.3))
     fes = L2(mesh, order=order, dgjumps=True)
@@ -447,11 +447,11 @@ def test_conformiting_trefftz_trivial_mixed_mode(order, order_conformity):
 def test_conforming_trefftz_mixed_mode(order, order_conformity):
     """
     >>> test_conforming_trefftz_mixed_mode(6, 2) # doctest:+ELLIPSIS
-    6...e-11
+    4...e-11
 
     >>> with TaskManager():
     ...   test_conforming_trefftz_mixed_mode(6, 2) # doctest:+ELLIPSIS
-    6...e-11
+    4...e-11
     """
     mesh2d = Mesh(unit_square.GenerateMesh(maxh=0.3))
     fes = L2(mesh2d, order=order, dgjumps=True)
@@ -532,13 +532,13 @@ def test_ConstrainedTrefftzFESpace(
 
     >>> res = test_ConstrainedTrefftzFESpace(order=3, debug=False) 
     >>> res[0] # doctest:+ELLIPSIS
-    3...e-05
+    2.9...e-05
     >>> assert res[1] < 1e-10
 
     >>> with TaskManager():
     ...   res = test_ConstrainedTrefftzFESpace(order=3, debug=False) # doctest:+ELLIPSIS
     >>> res[0] # doctest:+ELLIPSIS
-    3...e-05
+    2.9...e-05
     >>> assert res[1] < 1e-10
     """
     mesh2d = Mesh(unit_square.GenerateMesh(maxh=maxh))

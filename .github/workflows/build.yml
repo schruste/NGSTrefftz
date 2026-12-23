@@ -98,7 +98,7 @@ jobs:
       matrix:
         os: [macos-15-intel, ubuntu-latest, windows-2022]
     env:
-      CIBW_BUILD: ${{ inputs.level == 'quick' && 'cp314-*' || 'cp310-* cp311-* cp312-* cp313-* cp314-*' }}
+      CIBW_BUILD: ${{ inputs.level == 'quick' && 'cp314-*' || 'cp312-* cp313-* cp314-*' }}
       CIBW_ARCHS_WINDOWS: AMD64
       CIBW_ENVIRONMENT_WINDOWS: >
         CMAKE_GENERATOR='Visual Studio 17 2022'
@@ -224,7 +224,7 @@ jobs:
       - name: Install wheel and documentation dependencies
         run: |
           apt update -y && DEBIAN_FRONTEND="noninteractive" apt install -y build-essential git pandoc
-          python -m pip install "$GITHUB_WORKSPACE"/wheels/*-cp314-cp314-*.whl -r "$GITHUB_WORKSPACE/NGSTrefftz/docs/requirements.txt"
+          python -m pip install "$GITHUB_WORKSPACE"/wheels/*-cp312-abi3-*.whl -r "$GITHUB_WORKSPACE/NGSTrefftz/docs/requirements.txt"
       - name: Build Sphinx HTML
         run: sphinx-build -b html $GITHUB_WORKSPACE/NGSTrefftz/docs $GITHUB_WORKSPACE/NGSTrefftz/docs/_build/html
       - uses: actions/upload-pages-artifact@v5

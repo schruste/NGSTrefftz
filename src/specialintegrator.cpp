@@ -1335,7 +1335,7 @@ namespace ngfem
 
 }
 
-void ExportSpecialIntegrator (py::module m)
+void ExportSpecialIntegrator (py::module_ m)
 {
   using namespace ngfem;
   using namespace ngcomp;

@@ -35,9 +35,10 @@ namespace ngfem
 }
 #endif
 
-PYBIND11_MODULE (ngstrefftz, m)
+NB_MODULE (ngstrefftz, m)
 {
-  py::module::import ("ngsolve");
+  NanobindModuleInit ();
+  py::module_::import_ ("ngsolve");
   m.attr ("__name__") = "ngstrefftz";
   m.attr ("__package__") = "ngstrefftz";
 

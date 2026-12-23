@@ -205,7 +205,7 @@ namespace ngcomp
 }
 
 #ifdef NGS_PYTHON
-void ExportPUFESpace (py::module m)
+void ExportPUFESpace (py::module_ m)
 {
   using namespace ngcomp;
 

@@ -377,10 +377,23 @@ namespace ngfem
 
 #ifdef NGS_PYTHON
 #include <python_ngstd.hpp>
-void ExportSpecialCoefficientFunction (py::module m)
+void ExportSpecialCoefficientFunction (py::module_ m)
 {
   using namespace ngcomp;
   typedef shared_ptr<CoefficientFunction> spCF;
+
+  // ngsolve.fem.CoordCF is restricted to x, y, z, but the time is the fourth
+  // coordinate of space-time elements in 3+1 dimensions
+  m.def (
+      "CoordCF",
+      [] (int direction) -> shared_ptr<CoefficientFunction> {
+        if (direction < 0 || direction > 3)
+          throw py::index_error ("direction must be 0, 1, 2 or 3");
+        return MakeCoordinateCoefficientFunction (direction);
+      },
+      py::arg ("direction"),
+      "CoefficientFunction for the coordinate in the given direction, "
+      "including the time of space-time elements in 3+1 dimensions");
 
   m.def (
       "ClipCoefficientFunction",
@@ -393,44 +406,45 @@ void ExportSpecialCoefficientFunction (py::module m)
       },
       py::call_guard<py::gil_scoped_release> ());
 
-  py::class_<IntegrationPointFunction, shared_ptr<IntegrationPointFunction>,
-             CoefficientFunction> (m, "IntegrationPointFunction")
-      .def (py::init ([] (shared_ptr<MeshAccess> mesh,
+  py::class_<IntegrationPointFunction, CoefficientFunction> (
+      m, "IntegrationPointFunction")
+      .def (py::new_ ([] (shared_ptr<MeshAccess> mesh,
                           IntegrationRule &intrule, Vector<> data) {
-              return new IntegrationPointFunction (mesh, intrule, data);
+              return make_shared<IntegrationPointFunction> (mesh, intrule,
+                                                            data);
             }),
             py::arg ("mesh"), py::arg ("intrule"), py::arg ("Vector"))
-      .def (py::init ([] (shared_ptr<MeshAccess> mesh,
+      .def (py::new_ ([] (shared_ptr<MeshAccess> mesh,
                           IntegrationRule &intrule, Matrix<> data) {
-              return new IntegrationPointFunction (mesh, intrule, data);
+              return make_shared<IntegrationPointFunction> (mesh, intrule,
+                                                            data);
             }),
             py::arg ("mesh"), py::arg ("intrule"), py::arg ("Matrix"))
       .def ("PrintTable", &IntegrationPointFunction::PrintTable)
       .def ("Export", &IntegrationPointFunction::Export);
 
-  py::class_<WeightedRadiusFunction, shared_ptr<WeightedRadiusFunction>,
-             CoefficientFunction> (m, "WeightedRadiusFunction")
-      .def (py::init ([] (shared_ptr<MeshAccess> mesh,
+  py::class_<WeightedRadiusFunction, CoefficientFunction> (
+      m, "WeightedRadiusFunction")
+      .def (py::new_ ([] (shared_ptr<MeshAccess> mesh,
                           shared_ptr<CoefficientFunction> wavespeedcf) {
-              return new WeightedRadiusFunction (mesh, wavespeedcf);
+              return make_shared<WeightedRadiusFunction> (mesh, wavespeedcf);
             }),
             py::arg ("mesh"), py::arg ("CoefficientFunction"));
 
-  py::class_<AdjacentFaceSizeCF, shared_ptr<AdjacentFaceSizeCF>,
-             CoefficientFunction> (m, "AdjacentFaceSizeCF")
-      .def (py::init ([] () { return new AdjacentFaceSizeCF (); }));
+  py::class_<AdjacentFaceSizeCF, CoefficientFunction> (m, "AdjacentFaceSizeCF")
+      .def (py::new_ ([] () { return make_shared<AdjacentFaceSizeCF> (); }));
 
   // py::class_<TrefftzCoefficientFunction,
   // shared_ptr<TrefftzCoefficientFunction>, CoefficientFunction> (m,
   //"TrefftzCoefficient", "") .def(py::init<>()) .def(py::init<int>())
   //;
 
-  py::class_<PrintCF, shared_ptr<PrintCF>, CoefficientFunction> (
-      m, "PrintCF", docu_string (R"raw_string(
+  py::class_<PrintCF, CoefficientFunction> (m, "PrintCF",
+                                            docu_string (R"raw_string(
 CoefficientFunction that writes integration point (in world coords.)
 into a file whenever evaluated at one.
 )raw_string"))
-      .def (py::init ([] (const string &a_filename) -> shared_ptr<PrintCF> {
+      .def (py::new_ ([] (const string &a_filename) -> shared_ptr<PrintCF> {
               return make_shared<PrintCF> (a_filename);
             }),
             py::arg ("filename"), docu_string (R"raw_string(

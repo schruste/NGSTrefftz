@@ -231,7 +231,7 @@ namespace ngcomp
 
 #ifdef NGS_PYTHON
 
-void ExportCondenseDG (py::module m)
+void ExportCondenseDG (py::module_ m)
 {
   m.def (
       "CondenseDG",

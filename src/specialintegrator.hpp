@@ -324,7 +324,7 @@ namespace ngfem
 
 #ifdef NGS_PYTHON
 #include <python_ngstd.hpp>
-void ExportSpecialIntegrator (py::module m);
+void ExportSpecialIntegrator (py::module_ m);
 #endif
 
 #endif

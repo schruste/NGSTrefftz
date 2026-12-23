@@ -19,7 +19,7 @@ namespace ngcomp
 
 #ifdef NGS_PYTHON
 #include <python_ngstd.hpp>
-void ExportCondenseDG (py::module m);
+void ExportCondenseDG (py::module_ m);
 #endif // NGS_PYTHON
 
 #endif

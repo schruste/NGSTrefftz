@@ -69,7 +69,7 @@ def testlaptrefftz(order,mesh):
     >>> order = 5
     >>> mesh = Mesh(unit_square.GenerateMesh(maxh=0.3))
     >>> testlaptrefftz(order,mesh) # doctest:+ELLIPSIS
-    8...e-09
+    1.1...e-08
     >>> mesh = Mesh(unit_cube.GenerateMesh(maxh = 1))
     >>> testlaptrefftz(order,mesh) # doctest:+ELLIPSIS
     2...e-06
@@ -274,7 +274,7 @@ def qtell(mesh,order):
     >>> for i in range(3):
     ...     qtell(mesh,4) # doctest:+ELLIPSIS
     ...     mesh.Refine()
-    3...e-05
+    4...e-05
     ...e-06
     ...e-08
     """

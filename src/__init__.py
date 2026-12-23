@@ -17,7 +17,6 @@ except ModuleNotFoundError as _error:
 
 from ngsolve.fem import ET,IntegrationRule
 from ngsolve.comp import L2,BilinearForm,LinearForm,SymbolicBFI,SymbolicLFI,FESpace
-from ngsolve.fem import CoordCF
 from .ngstrefftz import *
 
 def GetWave(self,U):

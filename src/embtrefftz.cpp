@@ -1929,11 +1929,10 @@ string EmbeddedTrefftzFES::GetClassName () const { return this->name; }
 ////////////////////////// python interface ///////////////////////////
 
 #ifdef NGS_PYTHON
-void ExportEmbTrefftz (py::module m)
+void ExportEmbTrefftz (py::module_ m)
 {
-  py::class_<TrefftzEmbedding, shared_ptr<TrefftzEmbedding>> (
-      m, "TrefftzEmbedding",
-      R"mydelimiter(
+  py::class_<TrefftzEmbedding> (m, "TrefftzEmbedding",
+                                R"mydelimiter(
                 Gives access to the embedding matrix and a particular solution and
                 can be used to construct an EmbeddedTrefftzFESpace.
 
@@ -1950,7 +1949,7 @@ void ExportEmbTrefftz (py::module m)
             )mydelimiter")
       .def (
           // could be py::init<..,optional<py::dict>>() but we translate to map
-          py::init ([] (shared_ptr<SumOfIntegrals> top,
+          py::new_ ([] (shared_ptr<SumOfIntegrals> top,
                         shared_ptr<SumOfIntegrals> trhs,
                         shared_ptr<SumOfIntegrals> cop,
                         shared_ptr<SumOfIntegrals> crhs, size_t ndof_trefftz,
@@ -1969,7 +1968,7 @@ void ExportEmbTrefftz (py::module m)
                     fes_conformity, fes_ip, ignoredofs, stats);
             if (pystats)
               for (auto const &x : *stats)
-                (*pystats)[py::cast (x.first)] = py::cast (x.second);
+                (*pystats)[x.first.c_str ()] = py::cast (x.second);
             return emb;
           }),
           R"mydelimiter(
@@ -2002,7 +2001,7 @@ void ExportEmbTrefftz (py::module m)
           py::arg ("eps") = 0.0, py::arg ("fes") = nullptr,
           py::arg ("fes_test") = nullptr, py::arg ("fes_conformity") = nullptr,
           py::arg ("fes_ip") = nullptr, py::arg ("ignoredofs") = nullptr,
-          py::arg ("stats") = nullopt)
+          py::arg ("stats") = py::none ())
       .def ("Embed",
             static_cast<shared_ptr<BaseVector> (ngcomp::TrefftzEmbedding::*) (
                 const shared_ptr<const BaseVector>) const> (
@@ -2034,22 +2033,21 @@ void ExportEmbTrefftz (py::module m)
                 &ngcomp::TrefftzEmbedding::GetParticularSolution),
             "Particular solution as GridFunction vector of the underlying "
             "FESpace, given a trhs as vector")
-      .def_property_readonly (
+      .def_prop_ro (
           "fes",
           [] (shared_ptr<TrefftzEmbedding> emb) { return emb->GetFES (); })
-      .def_property_readonly ("fes_test",
-                              [] (shared_ptr<TrefftzEmbedding> emb) {
-                                return emb->GetTestSpace ();
-                              })
-      .def_property_readonly ("fes_conformity",
-                              [] (shared_ptr<TrefftzEmbedding> emb) {
-                                return emb->GetConfSpace ();
-                              });
+      .def_prop_ro ("fes_test",
+                    [] (shared_ptr<TrefftzEmbedding> emb) {
+                      return emb->GetTestSpace ();
+                    })
+      .def_prop_ro ("fes_conformity", [] (shared_ptr<TrefftzEmbedding> emb) {
+        return emb->GetConfSpace ();
+      });
 
   auto pyspace = ngcomp::ExportFESpace<ngcomp::EmbeddedTrefftzFES> (
       m, "EmbeddedTrefftzFES");
 
-  pyspace.def (py::init ([] (shared_ptr<ngcomp::TrefftzEmbedding> emb) {
+  pyspace.def (py::new_ ([] (shared_ptr<ngcomp::TrefftzEmbedding> emb) {
                  auto nfes = make_shared<ngcomp::EmbeddedTrefftzFES> (emb);
                  nfes->Update ();
                  connect_auto_update (nfes.get ());
@@ -2064,17 +2062,16 @@ void ExportEmbTrefftz (py::module m)
 
   pyspace.def ("GetEmbedding", &ngcomp::EmbeddedTrefftzFES::GetEmbedding,
                "Get the TrefftzEmbedding");
-  pyspace.def_property_readonly ("emb", &EmbeddedTrefftzFES::GetEmbedding);
-  pyspace.def_property_readonly ("base", &EmbeddedTrefftzFES::GetBaseFESpace);
-  pyspace.def_property_readonly (
-      "components", [] (shared_ptr<EmbeddedTrefftzFES> self) {
-        py::list lst;
-        auto base = self->GetBaseFESpace ();
-        if (auto comp = dynamic_pointer_cast<CompoundFESpace> (base))
-          for (auto sp : comp->Spaces ())
-            lst.append (sp);
-        return lst;
-      });
+  pyspace.def_prop_ro ("emb", &EmbeddedTrefftzFES::GetEmbedding);
+  pyspace.def_prop_ro ("base", &EmbeddedTrefftzFES::GetBaseFESpace);
+  pyspace.def_prop_ro ("components", [] (shared_ptr<EmbeddedTrefftzFES> self) {
+    py::list lst;
+    auto base = self->GetBaseFESpace ();
+    if (auto comp = dynamic_pointer_cast<CompoundFESpace> (base))
+      for (auto sp : comp->Spaces ())
+        lst.append (sp);
+    return lst;
+  });
 }
 
 #endif // NGS_PYTHON
